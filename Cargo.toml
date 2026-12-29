@@ -1,0 +1,9 @@
+[package]
+name = "card-reader-hid"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pcsc = "2.9.0"
+serde = "1.0.230"
+toml = "1.2.3"
