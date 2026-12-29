@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+hex-buffer-serde = "0.4.0"
 pcsc = "2.9.0"
-serde = "1.0.230"
+serde = { version = "1.0.230", features = ["derive"] }
 toml = "1.2.3"
