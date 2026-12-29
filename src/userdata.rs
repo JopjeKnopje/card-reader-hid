@@ -4,7 +4,7 @@ use hex_buffer_serde::{Hex as _, HexForm};
 
 pub type MemberList = Vec<Member>;
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, Debug, PartialEq, Eq)]
 pub struct Member {
     #[serde(with = "HexForm")]
     pub uid: [u8; 4],
@@ -25,6 +25,11 @@ impl MemberListToml {
     }
     pub fn add(&mut self, member: Member) {
         // TODO: check for duplicates
+        for m in &self.members {
+            if *m == member {
+                return;
+            }
+        }
         self.members.push(member);
     }
 }

@@ -31,10 +31,7 @@ fn connect_card(ctx: &Context, reader: &CStr) -> Option<Card> {
     // Connect to the card.
     match ctx.connect(reader, ShareMode::Shared, Protocols::ANY) {
         Ok(card) => Some(card),
-        Err(Error::NoSmartcard) => {
-            println!("A smartcard is not present in the reader.");
-            None
-        }
+        Err(Error::NoSmartcard) => None,
         Err(err) => {
             eprintln!("Failed to connect to card: {}", err);
             None
@@ -103,10 +100,9 @@ fn main() {
     let mut members = read_from_config(CONFIG_PATH).unwrap_or_else(MemberListToml::new);
 
     loop {
-        println!("waiting for card");
         if let Some(card) = connect_card(&ctx, reader) {
             let reply = apdu_get_id(&card);
-            println!("APDU response: {:X?}", reply);
+            //println!("APDU response: {:X?}", reply);
             let mut uid = [0u8; 4];
             uid.copy_from_slice(&reply[..4]);
             println!("UID: {:02X?}", uid);
